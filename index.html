@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#0a0f1e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>BLE 环境控制器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header>
+      <div class="header-left">
+        <span class="app-icon">⌗</span>
+        <h1>环境控制器</h1>
+      </div>
+      <div class="header-right">
+        <span class="status-dot" id="statusDot"></span>
+        <span class="status-label" id="statusLabel">未连接</span>
+      </div>
+    </header>
+
+    <!-- Connection Bar -->
+    <div class="connection-bar">
+      <button class="btn btn-primary" id="connectBtn" disabled>
+        <span class="btn-icon">🔗</span>
+        <span class="btn-text">连接设备</span>
+      </button>
+    </div>
+
+    <!-- Controls -->
+    <main class="controls">
+      <!-- Temperature -->
+      <div class="card card-temp" id="tempCard">
+        <div class="card-header">
+          <span class="card-icon">🌡️</span>
+          <h2>温度</h2>
+        </div>
+        <div class="card-body">
+          <div class="value-display">
+            <span class="value-number" id="tempValue">--</span>
+            <span class="value-unit">°C</span>
+          </div>
+          <div class="control-row">
+            <button class="ctrl-btn ctrl-down" id="tempDown" disabled>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="ctrl-presets">
+              <button class="preset-btn" data-target="temp" data-value="16" disabled>16°C</button>
+              <button class="preset-btn" data-target="temp" data-value="22" disabled>22°C</button>
+              <button class="preset-btn" data-target="temp" data-value="26" disabled>26°C</button>
+              <button class="preset-btn" data-target="temp" data-value="30" disabled>30°C</button>
+            </div>
+            <button class="ctrl-btn ctrl-up" id="tempUp" disabled>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Humidity -->
+      <div class="card card-humi" id="humiCard">
+        <div class="card-header">
+          <span class="card-icon">💧</span>
+          <h2>湿度</h2>
+        </div>
+        <div class="card-body">
+          <div class="value-display">
+            <span class="value-number" id="humiValue">--</span>
+            <span class="value-unit">%RH</span>
+          </div>
+          <div class="control-row">
+            <button class="ctrl-btn ctrl-down" id="humiDown" disabled>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="ctrl-presets">
+              <button class="preset-btn" data-target="humi" data-value="30" disabled>30%</button>
+              <button class="preset-btn" data-target="humi" data-value="50" disabled>50%</button>
+              <button class="preset-btn" data-target="humi" data-value="70" disabled>70%</button>
+              <button class="preset-btn" data-target="humi" data-value="90" disabled>90%</button>
+            </div>
+            <button class="ctrl-btn ctrl-up" id="humiUp" disabled>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fan -->
+      <div class="card card-fan" id="fanCard">
+        <div class="card-header">
+          <span class="card-icon">🌀</span>
+          <h2>风扇</h2>
+        </div>
+        <div class="card-body">
+          <div class="fan-status-row">
+            <span class="fan-status-label" id="fanStatusLabel">已关闭</span>
+          </div>
+          <div class="toggle-container">
+            <button class="toggle-btn" id="fanToggle" disabled>
+              <span class="toggle-track">
+                <span class="toggle-thumb"></span>
+              </span>
+              <span class="toggle-label" id="fanToggleLabel">关闭</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Config Panel -->
+    <div class="config-section">
+      <button class="config-toggle" id="configToggle">
+        <span>⚙️ 蓝牙配置</span>
+        <svg class="config-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="config-panel" id="configPanel">
+        <div class="config-field">
+          <label>服务 UUID</label>
+          <input type="text" id="configServiceUUID" value="19B10000-E8F2-537E-4F6C-D104768A1214">
+        </div>
+        <div class="config-field">
+          <label>温度特征 UUID</label>
+          <input type="text" id="configTempUUID" value="19B10001-E8F2-537E-4F6C-D104768A1214">
+        </div>
+        <div class="config-field">
+          <label>湿度特征 UUID</label>
+          <input type="text" id="configHumiUUID" value="19B10002-E8F2-537E-4F6C-D104768A1214">
+        </div>
+        <div class="config-field">
+          <label>风扇特征 UUID</label>
+          <input type="text" id="configFanUUID" value="19B10003-E8F2-537E-4F6C-D104768A1214">
+        </div>
+        <button class="btn btn-secondary btn-sm" id="applyConfigBtn">应用配置</button>
+      </div>
+    </div>
+
+    <!-- Log -->
+    <div class="log-section">
+      <div class="log-header">
+        <span>📋 事件日志</span>
+        <button class="log-clear" id="logClear">清空</button>
+      </div>
+      <div class="log-list" id="logList"></div>
+    </div>
+  </div>
+
+  <!-- Unsupport BLE overlay -->
+  <div class="unsupported-overlay" id="unsupportedOverlay">
+    <div class="unsupported-card">
+      <span class="unsupported-icon">⚠️</span>
+      <h2>不支持 Bluetooth</h2>
+      <p>您的浏览器不支持 Web Bluetooth API。请在 Android Chrome 或其他支持 BLE 的浏览器中打开此页面。</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

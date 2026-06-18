@@ -1,0 +1,61 @@
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+Desktop.ini
+ehthumbs.db
+
+# Editor / IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.code-workspace
+*.code-search
+
+# Windows
+$RECYCLE.BIN/
+System Volume Information/
+
+# Project artifacts
+*.log
+temp/
+dist/
+build/
+*.bak
+
+# Git
+.git/
+!.gitignore
+
+# Node / npm (even if not used yet, keep clean)
+node_modules/
+package-lock.json
+yarn.lock
+.npm/
+.yarn/
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Coverage / reports
+coverage/
+.nyc_output/
+*.lcov
+
+# Python (if serving locally with http.server)
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+
+# Vim swap files (cross-editor safety)
+*.un~
+.*.swp
+.*.swo
+.*.swn
