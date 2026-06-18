@@ -33,12 +33,12 @@ const connectBtn    = $('connectBtn');
 const statusDot     = $('statusDot');
 const statusLabel   = $('statusLabel');
 
-/* Temperature */
+/* Temperature maximum */
 const tempValue     = $('tempValue');
 const tempUp        = $('tempUp');
 const tempDown      = $('tempDown');
 
-/* Humidity */
+/* Humidity maximum */
 const humiValue     = $('humiValue');
 const humiUp        = $('humiUp');
 const humiDown      = $('humiDown');
@@ -148,11 +148,11 @@ async function connectDevice() {
     state.characteristics.humidity = humiChar;
     state.characteristics.fan = fanChar;
 
-    if (tempChar) log('温度特征已就绪', 'info');
-    else log('未找到温度特征', 'error');
+    if (tempChar) log('温度最大值特征 (TMAX) 已就绪', 'info');
+    else log('未找到温度最大值特征 (TMAX)', 'error');
 
-    if (humiChar) log('湿度特征已就绪', 'info');
-    else log('未找到湿度特征', 'error');
+    if (humiChar) log('湿度最大值特征 (HMAX) 已就绪', 'info');
+    else log('未找到湿度最大值特征 (HMAX)', 'error');
 
     if (fanChar) log('风扇特征已就绪', 'info');
     else log('未找到风扇特征', 'error');
@@ -238,21 +238,21 @@ async function writeChar(char, value, label) {
 
 async function setTemperature(value) {
   const v = Math.round(value);
-  const ok = await writeChar(state.characteristics.temperature, `TEMP:${v}`, '温度');
+  const ok = await writeChar(state.characteristics.temperature, `TMAX:${v}`, '温度最大值 (TMAX)');
   if (ok) {
     state.temperature = v;
     tempValue.textContent = v;
-    log(`温度设为 ${v}°C`, 'sent');
+    log(`温度最大值设为 ${v}°C`, 'sent');
   }
 }
 
 async function setHumidity(value) {
   const v = Math.round(value);
-  const ok = await writeChar(state.characteristics.humidity, `HUMI:${v}`, '湿度');
+  const ok = await writeChar(state.characteristics.humidity, `HMAX:${v}`, '湿度最大值 (HMAX)');
   if (ok) {
     state.humidity = v;
     humiValue.textContent = v;
-    log(`湿度设为 ${v}%`, 'sent');
+    log(`湿度最大值设为 ${v}%`, 'sent');
   }
 }
 
@@ -278,13 +278,13 @@ function handleNotification(char, dataView) {
 
   log(`← ${str}`, 'received');
 
-  if (str.startsWith('TEMP:')) {
+  if (str.startsWith('TMAX:')) {
     const val = parseInt(str.slice(5), 10);
     if (!isNaN(val)) {
       state.temperature = val;
       tempValue.textContent = val;
     }
-  } else if (str.startsWith('HUMI:')) {
+  } else if (str.startsWith('HMAX:')) {
     const val = parseInt(str.slice(5), 10);
     if (!isNaN(val)) {
       state.humidity = val;
@@ -337,7 +337,7 @@ function updateFanUI() {
 // Connect / Disconnect
 connectBtn.addEventListener('click', connectDevice);
 
-// Temperature
+// Temperature maximum
 tempUp.addEventListener('click', () => {
   const cur = state.temperature ?? 22;
   setTemperature(Math.min(cur + 1, 40));
@@ -347,7 +347,7 @@ tempDown.addEventListener('click', () => {
   setTemperature(Math.max(cur - 1, 0));
 });
 
-// Humidity
+// Humidity maximum
 humiUp.addEventListener('click', () => {
   const cur = state.humidity ?? 50;
   setHumidity(Math.min(cur + 5, 100));
